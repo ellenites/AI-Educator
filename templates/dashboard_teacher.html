@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block body_class %}role-teacher{% endblock %}
+
+{% block content %}
+  <aside class="sidebar">
+    <button class="new-chat-btn" onclick="startMode('chat')">New Chat</button>
+
+    <div class="sidebar-section">
+      <div class="sidebar-heading">Features</div>
+      <div class="feature-btn active" onclick="startMode('chat')">Chat</div>
+      <div class="feature-btn" onclick="startMode('psychoassistant')">Psychological Assistant</div>
+      <div class="feature-btn" onclick="startMode('quiz_generator')">Quiz Generator</div>
+      <div class="feature-btn" onclick="startMode('plan_generator')">Study Plan</div>
+      <div class="feature-btn" onclick="startMode('translator')">Translator</div>
+      <div class="feature-btn" onclick="startMode('ebook_helper')">E-Book Helper</div>
+      <div class="feature-btn teacher-action" onclick="openAdmin()">Manage Class Content</div>
+    </div>
+
+    <hr class="hr" />
+    <div class="sidebar-section history-list">
+      <div class="sidebar-heading">Class E-books</div>
+      {% for e in ebooks %}
+        <a href="/{{ e.filename|replace('\\','/') }}" title="{{ e.original_filename }}">
+          {{ e.original_filename }} <small class="muted">by {{ e.uploaded_by }}</small>
+        </a>
+      {% else %}
+        <span class="small muted" style="padding: 0 0.75rem;">No e-books uploaded yet.</span>
+      {% endfor %}
+    </div>
+  </aside>
+
+  <section class="main-card">
+    <div class="chat-grid">
+      <div class="chat-container">
+        <div class="chat-window" id="history">
+            <!-- Empty state -->
+          <div class="empty-chat">
+            <div class="logo">M</div>
+            <h3>How can I help you today?</h3>
+            <p>Select a feature from the sidebar or just start typing below.</p>
+          </div>
+        </div>
+        <div class="composer-wrapper">
+          <div class="composer">
+            <textarea id="message" placeholder="Ask Mentara..." rows="1"></textarea>
+            <button id="send-btn" class="btn btn-primary send-btn" aria-label="Send message">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <aside class="utils">
+        <div class="sidebar-heading" style="padding:0">Upload E-book</div>
+        <form action="/upload_ebook" method="post" enctype="multipart/form-data" class="upload">
+          <label for="file-input-t" class="upload-label">Click to choose a file</label>
+          <input id="file-input-t" type="file" name="file" required/>
+          <input type="text" name="title" placeholder="Title (optional)" class="form-control" />
+          <input type="text" name="description" placeholder="Description (optional)" class="form-control" />
+          <button type="submit" class="btn btn-primary">Upload</button>
+        </form>
+        <hr class="hr"/>
+        <button onclick="openAdmin()" class="btn btn-primary" style="width:100%">Manage Class Content</button>
+      </aside>
+    </div>
+  </section>
+{% endblock %}
